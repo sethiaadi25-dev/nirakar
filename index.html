@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: only this site's own files may load or run (the two inline scripts are allowed by hash; re-hash them if you edit them) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kM4IXUMUwZ9+Ay1y0he8dc4Z8r7cKjam5ta3mSOk8oE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Nirakar — Out of the formless</title>
   <meta name="description" content="Nirakar is a studio for ideas that don’t have a shape yet: game design, 3D animation, set design, motion graphics, branding and fashion.">
   <meta name="theme-color" content="#0e080c">
