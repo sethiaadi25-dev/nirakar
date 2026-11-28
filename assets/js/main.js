@@ -269,15 +269,27 @@
       const pimg = $('img', preview);
       const px = gsap.quickTo(preview, 'x', { duration: 0.7, ease: 'power3' });
       const py = gsap.quickTo(preview, 'y', { duration: 0.7, ease: 'power3' });
-      rows.addEventListener('pointermove', e => { px(e.clientX + 30); py(e.clientY - 120); });
-      rows.addEventListener('pointerover', e => {
-        const r = e.target.closest('.row'); if (!r) return;
+      // The preview follows whichever row is really under the cursor. Scrolling moves rows without any
+      // pointer event, so it is re-checked on scroll too; otherwise it would stay open over other sections.
+      let pointer = null, current = null;
+      const show = r => {
+        if (r === current) return;
+        current = r;
+        if (!r) { gsap.to(preview, { autoAlpha: 0, scale: 0.85, duration: 0.4, overwrite: 'auto' }); return; }
         const p = PROJECTS.find(x => x.slug === r.dataset.slug);
         const src = img(p.slug, p.cover, true);
         if (!pimg.src.endsWith(src)) pimg.src = src;
-        gsap.to(preview, { autoAlpha: 1, scale: 1, rotate: gsap.utils.random(-4, 4), duration: 0.6 });
-      });
-      rows.addEventListener('pointerleave', () => gsap.to(preview, { autoAlpha: 0, scale: 0.85, duration: 0.5 }));
+        gsap.to(preview, { autoAlpha: 1, scale: 1, rotate: gsap.utils.random(-4, 4), duration: 0.6, overwrite: 'auto' });
+      };
+      const rowAt = (x, y) => document.elementFromPoint(x, y)?.closest('.rows .row:not(.is-hidden)') || null;
+      window.addEventListener('pointermove', e => {
+        pointer = { x: e.clientX, y: e.clientY };
+        px(e.clientX + 30); py(e.clientY - 120);
+        show(rowAt(e.clientX, e.clientY));
+      }, { passive: true });
+      const recheck = () => pointer && show(rowAt(pointer.x, pointer.y));
+      if (lenis) lenis.on('scroll', recheck); else window.addEventListener('scroll', recheck, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { pointer = null; show(null); });
     }
 
     // ---- Manifesto, titles, studio
