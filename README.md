@@ -16,7 +16,7 @@ A static site: plain HTML, CSS and JavaScript. It has no build step and no frame
 ## Preview it on this PC
 
 ```bash
-cd "D:\PORTFOLIO for game and studio\website\_tools"
+cd website/_tools
 ```
 
 ```bash
